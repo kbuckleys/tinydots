@@ -355,40 +355,33 @@ menu,
 
 /* ============ Page load progress: Safari-style fill inside the urlbar ============ */
 /* CSS can't read the real load percentage, so the fill is simulated: while a page is loading it eases
-   from the left toward ~90%, then completes and fades out when loading ends. The fill is a background-image
-   on the urlbar's background element, so it sits behind the text and follows the urlbar's rounded corners.
+   from the left toward ~90%, then completes and fades out when loading ends. The fill is a pseudo-element
+   on the urlbar's background element, so it sits behind the text, and it has the urlbar's own corner radius
+   on all four corners, so the leading edge is rounded like the urlbar instead of cut straight.
    Recent Firefox versions renamed #urlbar-background to the class .urlbar-background, so both are listed
    (the old id alone matches nothing). "Loading" is detected two ways, the selected tab's [busy] attribute
    or the stop/reload button's [displaystop] attribute.
-   Fade: a gradient can't transition its own colour, so its opacity is driven by the registered property
-   --zw-fill-alpha, which can. The idle state sits at full width but fully transparent, so when loading
-   ends the fill glides to 100% while fading out. Timings to tweak: 10s (sweep), 150ms (fade in),
-   400ms (fade out), 250ms (finish). */
-@property --zw-fill-alpha {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 0%;
+   Idle state: full width but invisible, so when loading ends the fill glides to 100% while fading out.
+   Timings to tweak: 10s (sweep), 150ms (fade in), 400ms (fade out), 250ms (finish). */
+:is(#urlbar .urlbar-background, #urlbar-background)::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  border-radius: var(--urlbar-border-radius, var(--zw-radius));
+  background-color: var(--zw-hover-bg);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms ease-out, width 250ms ease-out;
 }
-#urlbar .urlbar-background,
-#urlbar-background {
-  --zw-fill-alpha: 0%;
-  background-image: linear-gradient(
-    color-mix(in srgb, var(--zw-hover-bg) var(--zw-fill-alpha), transparent),
-    color-mix(in srgb, var(--zw-hover-bg) var(--zw-fill-alpha), transparent)
-  ) !important;
-  background-repeat: no-repeat !important;
-  background-position: left center !important;
-  background-size: 100% 100%;   /* no !important: an !important value would beat the animation below */
-  transition: --zw-fill-alpha 400ms ease-out, background-size 250ms ease-out !important;
-}
-:root:has(:is(#tabbrowser-tabs tab[selected][busy], #stop-reload-button[displaystop])) :is(#urlbar .urlbar-background, #urlbar-background) {
-  --zw-fill-alpha: 100%;
-  transition: --zw-fill-alpha 150ms ease-out !important;
+:root:has(:is(#tabbrowser-tabs tab[selected][busy], #stop-reload-button[displaystop])) :is(#urlbar .urlbar-background, #urlbar-background)::after {
+  opacity: 1;
+  transition: opacity 150ms ease-out;
   animation: zw-urlbar-progress 10s cubic-bezier(0.1, 0.6, 0.2, 1) forwards;
 }
 @keyframes zw-urlbar-progress {
-  from { background-size: 0% 100%; }
-  to   { background-size: 90% 100%; }
+  from { width: 0%; }
+  to   { width: 90%; }
 }
 
 #urlbar .urlbar-icon,
