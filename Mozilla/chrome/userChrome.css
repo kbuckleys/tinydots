@@ -11,14 +11,8 @@
   --border-radius-medium: 0 !important;
   --border-radius-large: 0 !important;
   --border-radius-xlarge: 0 !important;
-  --tab-border-radius: 0 !important;
 
-  /* No tab padding, no tab hover */
-  --tab-block-margin: 0px !important;
-  --tab-inline-padding: 0px !important;
-  --tab-inner-inline-margin: 0px !important;
   --toolbarbutton-inner-padding: 0px;
-  --tab-hover-background-color: transparent !important;
 
   /* Tab divider: the text color at partial opacity, so it follows the GTK scheme (light or dark) */
   --tab-divider-color: color-mix(in srgb, var(--zw-fg) 50%, transparent);
@@ -63,6 +57,15 @@
   --panel-separator-zap-gradient: none !important;
 }
 
+#tabbrowser-tabs:not([orient="vertical"]) {
+  /* No tab padding, no tab hover, square tabs. Scoped to the horizontal strip so vertical tabs stay stock */
+  --tab-block-margin: 0px !important;
+  --tab-inline-padding: 0px !important;
+  --tab-inner-inline-margin: 0px !important;
+  --tab-hover-background-color: transparent !important;
+  --tab-border-radius: 0 !important;
+}
+
 /* The urlbar sets these on itself, so :root alone isn't enough */
 #urlbar,
 #urlbar-container {
@@ -73,7 +76,6 @@
 }
 
 /* ============ Square corners (fallbacks) ============ */
-.tab-background,
 #urlbar-background,
 .urlbarView,
 .toolbarbutton-1,
@@ -150,20 +152,22 @@ menu,
 
 /* ============ Remove close buttons, favicons, media icons, new-tab button, window buttons ============ */
 /* (children of hidden parents, e.g. .tab-icon-image or .titlebar-close, don't need their own entries) */
-.tab-close-button,
-.tab-icon-stack,
-.tab-audio-button,
-.tab-secondary-label,
-.tabs-newtab-button,
-#tabbrowser-arrowscrollbox-periphery,
 .titlebar-spacer,
 #TabsToolbar .titlebar-buttonbox-container,
 #TabsToolbar::before,
 #TabsToolbar::after,
-#tabbrowser-tabs::before,
-#tabbrowser-tabs::after,
-#tabbrowser-arrowscrollbox::before,
-#tabbrowser-arrowscrollbox::after {
+#tabbrowser-tabs:not([orient="vertical"]) :is(
+  .tab-close-button,
+  .tab-icon-stack,
+  .tab-audio-button,
+  .tab-secondary-label,
+  .tabs-newtab-button,
+  #tabbrowser-arrowscrollbox-periphery
+),
+#tabbrowser-tabs:not([orient="vertical"])::before,
+#tabbrowser-tabs:not([orient="vertical"])::after,
+#tabbrowser-tabs:not([orient="vertical"]) #tabbrowser-arrowscrollbox::before,
+#tabbrowser-tabs:not([orient="vertical"]) #tabbrowser-arrowscrollbox::after {
   display: none !important;
 }
 
@@ -196,24 +200,25 @@ menu,
 #TabsToolbar,
 #TabsToolbar .toolbar-items,
 #TabsToolbar-customization-target,
-#tabbrowser-tabs {
+#tabbrowser-tabs:not([orient="vertical"]) {
   padding: 0 !important;
   margin: 0 !important;
   gap: 0 !important;
   border: 0 !important;
 }
-#tabbrowser-arrowscrollbox,
-#tabbrowser-arrowscrollbox::part(scrollbox) {
+#tabbrowser-tabs:not([orient="vertical"]) #tabbrowser-arrowscrollbox,
+#tabbrowser-tabs:not([orient="vertical"]) #tabbrowser-arrowscrollbox::part(scrollbox) {
   padding: 0 !important;
   margin: 0 !important;
   gap: 0 !important;
 }
-.tabbrowser-tab {
+#tabbrowser-tabs:not([orient="vertical"]) .tabbrowser-tab {
   padding: 0 !important;
   margin: 0 !important;
 }
-.tab-background {
+#tabbrowser-tabs:not([orient="vertical"]) .tab-background {
   margin: 0 !important;
+  border-radius: 0 !important;
   outline: 0 !important;
   box-shadow: none !important;
 }
@@ -231,30 +236,30 @@ menu,
   min-width: 0 !important;
   max-width: none !important;
 }
-#tabbrowser-tabs,
-#tabbrowser-arrowscrollbox {
+#tabbrowser-tabs:not([orient="vertical"]),
+#tabbrowser-tabs:not([orient="vertical"]) #tabbrowser-arrowscrollbox {
   flex: 1 1 100% !important;
   width: 100% !important;
   min-width: 0 !important;
   max-width: none !important;
 }
-.tabbrowser-tab[fadein]:not([pinned]):not([closing]) {
+#tabbrowser-tabs:not([orient="vertical"]) .tabbrowser-tab[fadein]:not([pinned]):not([closing]) {
   flex: 1 1 0 !important;
   max-width: 100vw !important; /* real value, not "none", so close animations still finish */
 }
-.tab-stack {
+#tabbrowser-tabs:not([orient="vertical"]) .tab-stack {
   width: 100% !important;
 }
 
 /* ============ Centered tab labels, capped at 85% of the tab width ============ */
 /* (.tab-label is the same element as the older .tab-text, so one selector covers both) */
-.tab-content {
+#tabbrowser-tabs:not([orient="vertical"]) .tab-content {
   display: flex !important;
   justify-content: center !important;
   width: 100% !important;
   padding: 0 !important;
 }
-.tab-label-container {
+#tabbrowser-tabs:not([orient="vertical"]) .tab-label-container {
   display: flex !important;
   flex: 0 1 var(--tab-title-max-width) !important;
   width: var(--tab-title-max-width) !important;
@@ -266,7 +271,7 @@ menu,
   padding: 0 !important;
   mask-image: none !important;
 }
-.tab-label {
+#tabbrowser-tabs:not([orient="vertical"]) .tab-label {
   display: block !important;
   flex: 1 1 100% !important;
   width: 100% !important;
@@ -280,27 +285,29 @@ menu,
 }
 
 /* ============ Bold active tab ============ */
-.tabbrowser-tab[selected] .tab-label {
+#tabbrowser-tabs:not([orient="vertical"]) .tabbrowser-tab[selected] .tab-label {
   font-weight: bold !important;
 }
 
 /* ============ No hover effect on tabs ============ */
-.tabbrowser-tab:not([selected]):hover .tab-background {
+#tabbrowser-tabs:not([orient="vertical"]) .tabbrowser-tab:not([selected]):hover .tab-background {
   background: transparent !important;
   border-color: transparent !important;
 }
-.tabbrowser-tab:hover .tab-label {
+#tabbrowser-tabs:not([orient="vertical"]) .tabbrowser-tab:hover .tab-label {
   color: inherit !important;
 }
 
 /* ============ Dotted divider between tabs (drawn on the tab background layer) ============ */
-.tabbrowser-tab:not([closing]) ~ .tabbrowser-tab:not([closing]) .tab-background {
+/* The rule itself skips the active tab and the tab right after it, so no specificity fight with the
+   exception below is needed. */
+#tabbrowser-tabs:not([orient="vertical"]) .tabbrowser-tab:not([closing]) ~ .tabbrowser-tab:not([closing], [selected], [selected] + .tabbrowser-tab) .tab-background {
   border-inline-start: 2px dotted var(--tab-divider-color) !important;
 }
 
-/* No divider on either side of the active tab */
-#tabbrowser-tabs .tabbrowser-tab[selected] .tab-background,
-#tabbrowser-tabs .tabbrowser-tab[selected] + .tabbrowser-tab .tab-background {
+/* No divider on either side of the active tab (backup for the :not() exclusions in the rule above) */
+#tabbrowser-tabs:not([orient="vertical"]) .tabbrowser-tab[selected] .tab-background,
+#tabbrowser-tabs:not([orient="vertical"]) .tabbrowser-tab[selected] + .tabbrowser-tab .tab-background {
   border-inline-start-color: transparent !important;
 }
 
@@ -321,8 +328,8 @@ menu,
 /* ============ Slightly darken inactive tab color in light mode ============ */
 /* Keep this below the "No hover effect on tabs" rule: same specificity, so the later one wins on hover. */
 @media (prefers-color-scheme: light) {
-  .tabbrowser-tab:not([selected]) .tab-background,
-  .tabbrowser-tab:not([selected]):hover .tab-background {
+  #tabbrowser-tabs:not([orient="vertical"]) .tabbrowser-tab:not([selected]) .tab-background,
+  #tabbrowser-tabs:not([orient="vertical"]) .tabbrowser-tab:not([selected]):hover .tab-background {
     background-color: color-mix(in srgb, var(--zw-fg) 7%, transparent) !important;
   }
 }
@@ -741,15 +748,15 @@ treechildren::-moz-tree-row(current, focus) {
 /* The label is hidden and a small plus is drawn in its place, same mask technique as the other glyphs
    (it takes --zw-fg, so it follows the GTK scheme). Matches Firefox's English label; for another locale,
    change the string. To swap the glyph, replace the path inside the url(...) below. */
-.tabbrowser-tab[label="New Tab"] .tab-label {
+#tabbrowser-tabs:not([orient="vertical"]) .tabbrowser-tab[label="New Tab"] .tab-label {
   /* display:none, not visibility:hidden: the label is set to flex: 1 1 100% above, so even hidden it would
      fill the container and push the glyph to the left edge */
   display: none !important;
 }
-.tabbrowser-tab[label="New Tab"] .tab-label-container {
+#tabbrowser-tabs:not([orient="vertical"]) .tabbrowser-tab[label="New Tab"] .tab-label-container {
   align-items: center !important;   /* vertical centering; justify-content: center above does the horizontal */
 }
-.tabbrowser-tab[label="New Tab"] .tab-label-container::before {
+#tabbrowser-tabs:not([orient="vertical"]) .tabbrowser-tab[label="New Tab"] .tab-label-container::before {
   content: "";
   display: block;
   flex: none;
