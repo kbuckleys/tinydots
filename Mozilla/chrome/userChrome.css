@@ -55,6 +55,17 @@
 
   /* Hamburger menu: no gradient on the separator under the profile rows */
   --panel-separator-zap-gradient: none !important;
+
+  /* No separator line under the nav bar */
+  --chrome-content-separator-color: transparent !important;
+
+  /* Nav bar height = urlbar height + 2 x padding (both even, so the gaps above and below are identical).
+     Firefox centers the urlbar as (container height - urlbar height) / 2, so it gets both variables. */
+  --zw-urlbar-height: 30px;
+  --zw-urlbar-pad: 4px;
+  --urlbar-height: var(--zw-urlbar-height) !important;
+  --urlbar-min-height: var(--zw-urlbar-height) !important;
+  --urlbar-container-height: calc(var(--zw-urlbar-height) + 2 * var(--zw-urlbar-pad)) !important;
 }
 
 #tabbrowser-tabs:not([orient="vertical"]) {
@@ -316,8 +327,45 @@ menu,
 #nav-bar {
   box-shadow: none !important;
 }
-#nav-bar {
+
+/* ============ No border under the nav bar (toolbox / page separator) ============ */
+#navigator-toolbox {
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+/* Firefox also draws the toolbox/page separator as a pseudo-element, and the content area can carry its own
+   top border; the variable above doesn't always reach them, so remove them outright. */
+#navigator-toolbox::after,
+#nav-bar::before,
+#nav-bar::after {
+  display: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+#tabbrowser-tabbox,
+#tabbrowser-tabpanels,
+.browserContainer {
   border-top: 0 !important;
+  box-shadow: none !important;
+}
+
+/* ============ Nav bar height: urlbar height + 2 x padding (variables are in the :root block at the top) ============ */
+#nav-bar {
+  border: 0 !important;
+  height: var(--urlbar-container-height) !important;
+  min-height: var(--urlbar-container-height) !important;
+  max-height: var(--urlbar-container-height) !important;
+  padding-block: 0 !important;
+}
+#urlbar-container {
+  height: var(--urlbar-container-height) !important;
+  min-height: var(--urlbar-container-height) !important;
+  padding-block: 0 !important;
+  margin-block: 0 !important;
+}
+#urlbar {
+  height: var(--zw-urlbar-height) !important;
+  min-height: var(--zw-urlbar-height) !important;
 }
 
 /* ============ Hide tab bar unless there are 2+ live tabs ============ */
