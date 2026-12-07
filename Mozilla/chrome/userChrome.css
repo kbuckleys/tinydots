@@ -37,10 +37,6 @@
 
   /* The one radius used by the urlbar, chips, popups and the Library window (everything else stays square) */
   --zw-radius: 6px;
-  --urlbar-border-radius: var(--zw-radius) !important;
-  --urlbarview-border-radius: var(--zw-radius) !important;
-  --button-border-radius: var(--zw-radius) !important;
-  --urlbar-icon-border-radius: var(--zw-radius) !important;
 
   /* Trust panel (shield popup): neutral card instead of violet */
   --trustpanel-highlight-bg: var(--zw-field-bg) !important;
@@ -77,7 +73,8 @@
   --tab-border-radius: 0 !important;
 }
 
-/* The urlbar sets these on itself, so :root alone isn't enough */
+/* On :root for popups and chips, and on the urlbar too, because it sets these on itself */
+:root,
 #urlbar,
 #urlbar-container {
   --urlbar-border-radius: var(--zw-radius) !important;
@@ -503,9 +500,6 @@ menu,
   padding: 0 !important;
   background-color: var(--zw-fg) !important;
   fill: transparent !important;
-  mask-repeat: no-repeat !important;
-  mask-position: center !important;
-  mask-size: contain !important;
 }
 #back-button .toolbarbutton-icon {
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M10 3L5 8l5 5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
@@ -556,10 +550,25 @@ menu,
   border-radius: 0 !important;
   background-color: var(--zw-fg) !important;
   fill: transparent !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='5.25' r='2.75' fill='none' stroke='black' stroke-width='1.5'/%3E%3Cpath d='M2.75 14c.5-3 2.6-4.5 5.25-4.5s4.75 1.5 5.25 4.5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+}
+
+/* ============ Glyph masks: shared settings ============ */
+/* Every glyph (back/forward chevrons, account icon, bookmark ribbon, trust panel shield, new tab plus) is a
+   mask-image tinted by a background color; they all sit centered, scaled to fit, without tiling. */
+#back-button .toolbarbutton-icon,
+#forward-button .toolbarbutton-icon,
+#fxa-toolbar-menu-button .toolbarbutton-icon,
+#star-button,
+#trustpanel-popup[tracking-protection="enabled"] :is(
+  #trustpanel-graphic-image,
+  #trustpanel-graphic-image-legacy,
+  #trustpanel-graphic-image-redesign
+),
+#tabbrowser-tabs:not([orient="vertical"]) .tabbrowser-tab[label="New Tab"] .tab-label-container::before {
   mask-repeat: no-repeat !important;
   mask-position: center !important;
   mask-size: contain !important;
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='5.25' r='2.75' fill='none' stroke='black' stroke-width='1.5'/%3E%3Cpath d='M2.75 14c.5-3 2.6-4.5 5.25-4.5s4.75 1.5 5.25 4.5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") !important;
 }
 
 /* ============ Urlbar text ============ */
@@ -640,9 +649,6 @@ menu,
   background-color: var(--zw-fg) !important;
   background-clip: content-box !important;
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M4 2h8a1 1 0 0 1 1 1v11l-5-3-5 3V3a1 1 0 0 1 1-1z' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
-  mask-repeat: no-repeat !important;
-  mask-position: center !important;
-  mask-size: contain !important;
   mask-origin: content-box !important;
   mask-clip: content-box !important;
 }
@@ -692,9 +698,6 @@ menu,
   background-image: none !important;
   background-color: currentColor !important;
   mask-image: var(--zw-shield-mask) !important;
-  mask-repeat: no-repeat !important;
-  mask-position: center !important;
-  mask-size: contain !important;
 }
 
 /* ============ Hamburger menu: plain separator instead of the gradient hairline ============ */
@@ -813,7 +816,4 @@ treechildren::-moz-tree-row(current, focus) {
   height: 14px;
   background-color: var(--zw-fg);
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M8 3.5v9M3.5 8h9' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
-  mask-position: center;
-  mask-size: contain;
-  mask-repeat: no-repeat;
 }
