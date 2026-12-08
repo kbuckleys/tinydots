@@ -297,6 +297,23 @@ menu,
   font-weight: bold !important;
 }
 
+/* ============ Private windows: active tab looks like the standard active tab ============ */
+/* On Nova the selected tab's border is not an outline: it is a 1px transparent border with a gradient
+   painted behind it (background: <accent gradient> border-box, <fill> padding-box), and private windows
+   color that gradient purple. Replacing the whole background removes the gradient, so no border shows.
+   The fill reproduces how the nav bar is painted (--toolbar-background-color layered over the toolbox
+   color, which is the tab strip's color), so the active tab matches the nav bar and stays distinct
+   from the inactive tabs. (An earlier attempt used --toolbar-bgcolor, which doesn't exist on Nova: the
+   declaration was dropped and the tab fell back to the strip color.) */
+:root[privatebrowsingmode] #tabbrowser-tabs:not([orient="vertical"]) .tabbrowser-tab .tab-background:is([selected], [multiselected]) {
+  background:
+    linear-gradient(var(--toolbar-background-color), var(--toolbar-background-color)),
+    var(--toolbox-background-color) !important;
+  border-color: transparent !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
 /* ============ No hover effect on tabs ============ */
 #tabbrowser-tabs:not([orient="vertical"]) .tabbrowser-tab:not([selected]):hover .tab-background {
   background: transparent !important;
